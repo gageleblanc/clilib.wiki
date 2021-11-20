@@ -60,7 +60,19 @@ easy_cli = EasyCLI(TestCommand, execute=False)
 if condition:
     easy_cli.execute_cli()
 ``` 
-
+### Aliases
+Aliases are supported for class-based applications via an extra, custom line in the docstring. We could add an alias to the above application like this:
+```
+    def goodbye(self, target: str = "World"):
+        """
+        Say goodbye
+        :alias gb: 
+        :param target: Target for message
+        :return:
+        """
+        self.logger.info("Goodbye %s" % target)
+```
+In the above, we add an `:alias` line to the docstring, with the alias being one space after the identifier, and followed immediately by a colon `:`. This will allow us to call our subcommand like this: `<command> gb` instead of `<command> goodbye`
 
 ## Documentation
 ### `EasyCLI(obj : Union[FunctionType, Class], execute: bool = False)`
