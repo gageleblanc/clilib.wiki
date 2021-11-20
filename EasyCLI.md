@@ -1,0 +1,47 @@
+EasyCLI allows you to turn any function or class (with a docstring) into a CLI application, using arguments, annotations, defaults (and if applicable, methods) from your object, without any extra code necessary!
+
+## Examples
+---
+Given the example class below:
+```
+from clilib.builders.app import EasyCLI
+
+
+class TestCommand:
+    """
+    A test command class
+    :param debug: Add additional debugging output.
+    """
+    def __init__(self, debug: bool = False):
+        self.debug = debug
+        self.logger = Logging("TestCommand", debug=debug).get_logger()
+
+    def hello(self, target: str):
+        """
+        Say hello
+        :param target: Target for message
+        :return:
+        """
+        self.logger.info("Hello %s" % target)
+
+    def goodbye(self, target: str = "World"):
+        """
+        Say goodbye
+        :param target: Target for message
+        :return:
+        """
+        self.logger.info("Goodbye %s" % target)
+
+    def _this_shouldnt_register(self):
+        self.logger.info("oh no!")
+```
+You could simply decorate this class with `@EasyCLI`, or you could call `EasyCLI(TestCommand)`, and whenever this script is run, it will be inspected and turned into a CLI application. 
+
+EasyCLI also accepts one other argument, `execute`, which is a boolean with a default of True. If set to false, EasyCLI will skip automatic execution of your application, and you will have to manually execute it with `EasyCLI.execute_cli()`
+
+## Documentation
+### `EasyCLI(obj : Union[FunctionType, Class], execute: bool = False)`
+Given `obj`, EasyCLI will automatically inspect and gather arguments, defaults, sub-classes (if applicable) and annotations, parse them, and add them to a specification. If `execute` is true, EasyCLI will resolve the proper path to the target command and execute it with the given arguments, or print help and exit given incorrect arguments. 
+#### Methods:
+##### `execute_cli(self) -> None`
+This will execute the generated command-line application after EasyCLI has been initialized with a valid object, assuming `execute` was originally set to false. Running this many times may result in unexpected behavior.
