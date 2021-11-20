@@ -38,6 +38,25 @@ You could simply decorate this class with `@EasyCLI`, or you could call `EasyCLI
 
 EasyCLI also accepts one other argument, `execute`, which is a boolean with a default of True. If set to false, EasyCLI will skip automatic execution of your application, and you will have to manually execute it with `EasyCLI.execute_cli()`
 
+Executing the above:
+```
+@EasyCLI
+TestCommand:
+    ...
+```
+This will automatically execute the generated application when this file is loaded. Useful for single-file applications
+```
+easy_cli = EasyCLI(TestCommand)
+```
+This will automatically execute the generated application when this file is loaded. Useful for single-file applications
+```
+easy_cli = EasyCLI(TestCommand, execute=False)
+if condition:
+    easy_cli.execute_cli()
+```
+This will execute the generated application based on a condition set previously. This is useful in a more versatile environment. 
+
+
 ## Documentation
 ### `EasyCLI(obj : Union[FunctionType, Class], execute: bool = False)`
 Given `obj`, EasyCLI will automatically inspect and gather arguments, defaults, sub-classes (if applicable) and annotations, parse them, and add them to a specification. If `execute` is true, EasyCLI will resolve the proper path to the target command and execute it with the given arguments, or print help and exit given incorrect arguments. 
