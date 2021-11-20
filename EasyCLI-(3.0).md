@@ -40,21 +40,23 @@ EasyCLI also accepts one other argument, `execute`, which is a boolean with a de
 
 Executing the above:
 ```
+# This will automatically execute the generated application when this file is loaded. Useful for single-file applications
 @EasyCLI
 TestCommand:
     ...
 ```
-This will automatically execute the generated application when this file is loaded. Useful for single-file applications
+
 ```
+# This will automatically execute the generated application when this file is loaded. Useful for single-file applications
 easy_cli = EasyCLI(TestCommand)
 ```
-This will automatically execute the generated application when this file is loaded. Useful for single-file applications
+
 ```
+# This will execute the generated application based on a condition set previously. This is useful in a more versatile environment.
 easy_cli = EasyCLI(TestCommand, execute=False)
 if condition:
     easy_cli.execute_cli()
-```
-This will execute the generated application based on a condition set previously. This is useful in a more versatile environment. 
+``` 
 
 
 ## Documentation
