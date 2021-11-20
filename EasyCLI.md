@@ -1,7 +1,6 @@
 EasyCLI allows you to turn any function or class (with a docstring) into a CLI application, using arguments, annotations, defaults (and if applicable, methods) from your object, without any extra code necessary!
 
 ## Examples
----
 Given the example class below:
 ```
 from clilib.builders.app import EasyCLI
