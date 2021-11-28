@@ -1,7 +1,9 @@
 Clilib provides two supported methods (post 3.0) to load and manage configuration files. Both take the same arguments and allow you to do the same things with the resulting object.
 
-### `JSONConfigurationFile(self, config_path: str, schema: dict = None, schema_strict: bool = False, auto_create: dict = None, write_on_set: bool = False)`
+### JSONConfigurationFile
 Load JSON configuration file from disk, use auto_create if not None and file does not exist.
+
+`__init__(self, config_path: str, schema: dict = None, schema_strict: bool = False, auto_create: dict = None, write_on_set: bool = False)`
 
 **Required Arguments:**
 
@@ -14,8 +16,10 @@ Load JSON configuration file from disk, use auto_create if not None and file doe
 * auto_create: Dictionary of defaults for auto creation, or None
 * write_on_set: Boolean value which tells object whether to write to disk when a value in the config is changed.
 
-### `YAMLConfigurationFile(self, config_path: str, schema: dict = None, schema_strict: bool = False, auto_create: dict = None, write_on_set: bool = False)`
+### YAMLConfigurationFile
 Load YAML configuration file from disk, use auto_create if not None and file does not exist.
+
+`__init__(self, config_path: str, schema: dict = None, schema_strict: bool = False, auto_create: dict = None, write_on_set: bool = False)`
 
 **Required Arguments:**
 
