@@ -36,10 +36,10 @@ Load YAML configuration file from disk, use auto_create if not None and file doe
 
 ```
 config = JSONConfigurationFile('/etc/clilib/app_name/logging.json')
-print(config["console_log"]) # False
-print(config(".console_log") # False
+print(config["console_log"])  # False
+print(config(".console_log")) # False
 config["console_log"] = True
-print(config["console_log"]) # True
+print(config["console_log"])  # True
 ```
 
 You can manually write the configuration file with the `write` method.
