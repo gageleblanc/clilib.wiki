@@ -32,6 +32,16 @@ Load YAML configuration file from disk, use auto_create if not None and file doe
 * auto_create: Dictionary of defaults for auto creation, or None
 * write_on_set: Boolean value which tells object whether to write to disk when a value in the config is changed.
 
+### Examples:
+
+```
+config = JSONConfigurationFile('/etc/clilib/app_name/logging.json')
+print(config["console_log"]) # False
+print(config(".console_log") # False
+config["console_log"] = True
+print(config["console_log"]) # True
+```
+
 You can manually write the configuration file with the `write` method.
 
 **Note:** YAMLConfigurationFile will write the configuration file with a no-alias dumper by default, which is not currently configurable.
