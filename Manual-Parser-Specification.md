@@ -1,5 +1,3 @@
-### Examples:
-
 You can also manually build your parser if you need more flexibility. Instead of using `build_full_subparser`,
 you can use `build_full_parser`, which will return a `parser, subparser` tuple. You can use these to manually
 add arguments as shown below:
