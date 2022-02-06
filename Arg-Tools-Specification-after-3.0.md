@@ -10,6 +10,8 @@ In clilib 3.0, if you're not using EasyCLI, you can also manually set up your sp
 ```
 The main difference between versions is that **all dictionary values other than 'name(s)' are passed directly to argparse**, which means if argparse updates, clilib will not necessarily need to. This also allows for greater flexibility when it comes to setting up positionals and flags.
 
+You can also use [SpecBuilder](https://github.com/gageleblanc/clilib/wiki/SpecBuilder) to build argument specifications, if you prefer. 
+
 This specification can be passed to the same methods from previous versions, and additionally two more:
 
 * build_full_parser - Builds a full parser object, useful for manually configuring argparse.
