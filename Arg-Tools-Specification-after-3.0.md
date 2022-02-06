@@ -21,6 +21,11 @@ This specification can be passed to the same methods from previous versions, and
 * build_simple_parser - Builds a simple parser intended for use in single file scripts. Subcommands in this specification will not be implemented. 
 
 ### Examples:
+
+You can also manually build your parser if you need more flexibility. Instead of using `build_full_subparser`,
+you can use `build_full_parser`, which will return a `parser, subparser` tuple. You can use these to manually
+add arguments as shown below:
+
 ```
 from clilib.util.util import Util
 from clilib.util.arg_tools import arg_tools
